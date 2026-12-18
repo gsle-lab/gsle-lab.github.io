@@ -116,7 +116,7 @@ body.lx-body{color:var(--v6-ink);font-feature-settings:normal;letter-spacing:0}
 .v6-band{background:var(--v6-band);color:#fff}
 .v6-band .lx-head-in{min-height:56px;align-items:stretch;gap:0}
 .v6-band-mark{display:flex;align-items:center;width:0;opacity:0;overflow:hidden;transition:width .3s var(--lx-ease),opacity .3s;flex-shrink:0}
-.v6-band-mark .lx-mark{width:34px;height:34px;color:#fff;--medal-ink:var(--v6-deep);--medal-line:var(--v6-band)}
+.v6-band-mark .lx-mark{width:42px;height:42px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
 .v6-band .lx-nav{gap:0;margin-left:-14px;flex:1}
 .v6-band .lx-nt{color:#fff;font-size:15.5px;font-weight:600;padding:0 18px;gap:7px;letter-spacing:0;transition:background var(--lx-t)}
 .v6-band .lx-nt .lx-chev{opacity:.85;transition:transform var(--lx-t)}
