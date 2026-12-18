@@ -43,10 +43,19 @@
   };
 
   /* ── masthead state + to-top ───────────────────────────────────────── */
-  var mast = $('[data-lx-mast]'), top = $('.lx-totop');
+  var mast = $('[data-lx-mast]'), top = $('.lx-totop'), bar = $('.v6-bar'), barH = 24;
+  /* v6 desktop: the band sticks once the white bar has scrolled away (CSS top = -bar height), so the
+     state flips at the bar's height and nothing changes size: no scroll jump, no shaking (2026-12-19). */
+  var measure = function () {
+    if (!mast || !bar) return;
+    barH = bar.offsetHeight || 24;
+    mast.style.setProperty('--v6-bar-h', barH + 'px');
+  };
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
   var onScroll = function () {
     var y = window.scrollY;
-    if (mast) mast.classList.toggle('is-solid', y > 24);
+    if (mast) mast.classList.toggle('is-solid', y > (bar ? barH - 2 : 24));
     if (top) top.classList.toggle('is-on', y > 600);
   };
   window.addEventListener('scroll', onScroll, { passive: true });

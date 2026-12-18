@@ -129,7 +129,10 @@ body.lx-body{color:var(--v6-ink);font-feature-settings:normal;letter-spacing:0}
 .v6-band .lx-sbtn:hover{background:rgba(255,255,255,.3);color:#fff}
 
 @media (min-width:1181px){
-  .v6-mast.is-solid .v6-bar{max-height:0;opacity:0;overflow:hidden}
+  /* 2026-12-19: the brand bar scrolls away on its own and only the green band sticks (negative sticky top =
+     the bar's height, set by site.js). Collapsing the bar used to change the page height at the threshold,
+     so the browser moved the scroll back and the bar shook up and down. */
+  .v6-mast{top:calc(-1 * var(--v6-bar-h,88px))}
   .v6-mast.is-solid .v6-band-mark{width:58px;opacity:1}
 }
 /* mega menu sits under the band */
